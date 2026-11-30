@@ -1,0 +1,80 @@
+/* Лабораторна робота №5. Форми. Шрифти, текст, пристрої, звук. Варіант 19 */
+
+/* ---------- Пристрої (друк) ---------- */
+@page { size: portrait; marks: none; }
+#order-form    { page-break-after: always; }
+#print-section { page-break-before: always; }
+p { widows: 3; orphans: 3; }
+
+/* ---------- Шрифти ---------- */
+body {
+  font-family: Geneva, Calibri, 'Lucida Sans Regular', 'Lucida Sans Unicode', sans-serif;
+  font-size: 15px;
+  background-color: #e8f5e9;
+  margin: 0;
+}
+#wrapper { max-width: 760px; margin: 0 auto; padding: 10px 24px 30px; }
+
+h1 {
+  font-family: fantasy;          /* родове ім'я fantasy */
+  font-weight: 900;
+  font-stretch: extra-expanded;
+  text-align: center;
+  word-spacing: 6px;
+  color: #1b5e20;
+}
+h2 { font-weight: bold; font-style: normal; }
+
+legend {
+  font-family: Calibri, sans-serif;
+  font-weight: bold;
+  font-variant: small-caps;
+  font-style: normal;
+  font-size: 19px;
+  padding: 0 6px;
+}
+label {
+  font-family: 'Lucida Sans Regular', sans-serif;
+  font-stretch: condensed;
+  display: inline-block;
+  width: 215px;
+  text-align: right;
+  margin: 6px 8px 6px 0;
+  vertical-align: top;
+}
+label.inline { width: auto; text-align: left; margin-right: 18px; }
+.lab { display: inline-block; width: 215px; text-align: right; margin-right: 8px; }
+output { font-family: 'Lucida Sans Unicode', sans-serif; font-weight: bold; }
+select, optgroup { font: menu; }
+.small-note { font-size: 12px; font-stretch: extra-condensed; }
+
+/* ---------- Текст ---------- */
+p.intro { text-indent: 5%; }
+summary { text-decoration: underline; cursor: pointer; }
+.buttons { text-align: right; margin-top: 14px; }
+textarea, pre { white-space: pre; }
+em { color: #d32f2f; font-style: normal; font-weight: bold; }
+
+/* ---------- Оформлення форми ---------- */
+fieldset { margin-bottom: 14px; padding: 8px 12px; border: 2px solid #43a047; background-color: #fff; }
+input, textarea, select { padding: 4px; }
+input:focus, textarea:focus { background-color: #f1f8e9; }
+input[type=submit], input[type=reset], button { padding: 8px 14px; cursor: pointer; }
+button:disabled, textarea:disabled { color: #777; background-color: #eee; cursor: not-allowed; }
+.bar { width: 220px; height: 16px; vertical-align: middle; }
+.sum { color: #1b5e20; font-size: 18px; }
+.errors { background-color: #ffebee; border: 1px solid #d32f2f; color: #b71c1c; padding: 4px 12px; margin-bottom: 10px; }
+#messages p { margin: 4px 0; }
+.result { background-color: #c8e6c9; border: 1px solid #2e7d32; padding: 10px; font-weight: bold; }
+
+/* ---------- Звук (CSS2 aural; браузери ігнорують) ---------- */
+@media speech {
+  .sum       { volume: silent; }
+  legend     { volume: soft; pause-before: 1s; pause-after: 500ms; }
+  h1         { play-during: url(intro.wav) mix repeat; cue-before: url(beep.wav); }
+  label      { azimuth: center; }
+  .buttons   { azimuth: right; elevation: level; }
+  p          { speech-rate: fast; pitch: x-low; pitch-range: 50; richness: 60; speak-punctuation: code; }
+  .small-note{ speech-rate: x-fast; }
+  em         { speak: spell-out; }
+}

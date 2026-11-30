@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="Author" lang="uk" content="Іванійчук Максим">
+  <meta name="Description" content="Лабораторна робота №5. Сторінка з формою замовлення ліків.">
+  <meta name="Keywords" content="форми, аптека, ліки, HTML, CSS, JavaScript">
+  <title>Замовлення ліків — форма</title>
+  <link rel="stylesheet" href="forms.css">
+  <script src="forms.js" defer></script>
+</head>
+<body>
+<div id="wrapper">
+  <h1>Аптека «Здоров’я»: замовлення ліків</h1>
+  <p class="intro">Заповніть форму замовлення. Обов’язкові поля позначені <em>*</em>. Дані перевіряються після натискання кнопки «Відправити інформацію», на сервер вони не надсилаються.</p>
+
+  <details>
+    <summary lang="uk" id="sm-rules" class="rules-title">Правила замовлення</summary>
+    <p class="small-note">Максимум 20 упаковок одного препарату. Рецептурні препарати наразі недоступні для онлайн-замовлення. Фото рецепта — не більше трьох файлів по 2 МБ.</p>
+  </details>
+
+  <p>Заповнення форми:
+    <progress id="fill" class="bar" value="0" max="100">0%</progress>
+    <span id="fill-text">0%</span>
+  </p>
+
+  <form id="order-form" action="#" method="post" target="_self" accept-charset="utf-8" accept="text/html" enctype="multipart/form-data">
+
+    <fieldset id="fs-contacts" lang="uk" class="group">
+      <legend id="lg-contacts" title="Контактні дані покупця" style="color:#1b5e20">Контактні дані</legend>
+      <div class="row">
+        <label for="fullname">Прізвище та ім’я <em>*</em></label>
+        <input id="fullname" name="fullname" type="text" size="30" dirname="fullname.dir" required autofocus placeholder="Петренко Іван">
+      </div>
+      <div class="row">
+        <label for="phone">Телефон <em>*</em></label>
+        <input id="phone" name="phone" type="tel" size="20" height="25" required pattern="\+380[0-9]{9}" placeholder="+380501234567">
+      </div>
+      <div class="row">
+        <label for="pass">Пароль для кабінету <em>*</em></label>
+        <input id="pass" name="pass" type="password" size="20" minlength="6" required>
+      </div>
+    </fieldset>
+
+    <fieldset id="fs-order" lang="uk" class="group">
+      <legend id="lg-order" title="Що саме замовляємо" style="color:#1b5e20">Замовлення</legend>
+      <div class="row">
+        <label for="medicine">Препарат <em>*</em></label>
+        <select id="medicine" name="medicine" required>
+          <option value="" label="— оберіть препарат —" dir="ltr" selected>— оберіть препарат —</option>
+          <optgroup label="Знеболювальні" lang="uk" dir="ltr">
+            <option value="paracetamol" label="Парацетамол 500 мг" dir="ltr" data-price="28">Парацетамол 500 мг</option>
+            <option value="ibuprofen" label="Ібупрофен 200 мг" dir="ltr" data-price="54">Ібупрофен 200 мг</option>
+          </optgroup>
+          <optgroup label="Вітаміни" lang="uk" dir="ltr">
+            <option value="vitc" label="Вітамін C 500 мг" dir="ltr" data-price="95">Вітамін C 500 мг</option>
+            <option value="mgb6" label="Магній B6" dir="ltr" data-price="210">Магній B6</option>
+          </optgroup>
+          <optgroup label="Рецептурні (тимчасово недоступні)" disabled lang="uk" dir="ltr">
+            <option value="antibiotic" label="Антибіотик" dir="ltr" data-price="300">Антибіотик</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="row">
+        <label for="qty">Кількість упаковок <em>*</em></label>
+        <input id="qty" name="qty" type="number" min="1" max="20" step="1" value="1" required>
+      </div>
+      <div class="row">
+        <label for="pharmacy">Аптека для самовивозу <em>*</em></label>
+        <input id="pharmacy" name="pharmacy" type="text" size="30" list="dl-pharmacies" required placeholder="Оберіть зі списку">
+        <datalist id="dl-pharmacies" title="Список аптек" dir="ltr">
+          <option value="Чернівці, вул. Головна, 10">
+          <option value="Чернівці, вул. Руська, 25">
+          <option value="Чернівці, пр. Незалежності, 5">
+        </datalist>
+      </div>
+      <div class="row">
+        <span class="lab">Спосіб отримання</span>
+        <input id="get-pickup" name="get" type="radio" value="pickup" checked><label for="get-pickup" class="inline">Самовивіз</label>
+        <input id="get-delivery" name="get" type="radio" value="delivery"><label for="get-delivery" class="inline">Доставка</label>
+      </div>
+      <div class="row">
+        <span class="lab">Сума замовлення</span>
+        <output id="total" name="total" lang="uk" dir="ltr" class="sum">0 грн</output>
+      </div>
+    </fieldset>
+
+    <fieldset id="fs-delivery" lang="uk" class="group">
+      <legend id="lg-delivery" title="Терміни та оформлення" style="color:#1b5e20">Терміни та оформлення</legend>
+      <div class="row">
+        <label for="week">Тиждень отримання <em>*</em></label>
+        <input id="week" name="week" type="week" required>
+      </div>
+      <div class="row">
+        <label for="calltime">Зручний час дзвінка</label>
+        <input id="calltime" name="calltime" type="datetime" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}Z" placeholder="2026-12-05T10:00Z">
+      </div>
+      <div class="row">
+        <label for="boxcolor">Колір подарункової упаковки</label>
+        <input id="boxcolor" name="boxcolor" type="color" value="#66bb6a">
+      </div>
+    </fieldset>
+
+    <fieldset id="fs-docs" lang="uk" class="group">
+      <legend id="lg-docs" title="Додаткова інформація" style="color:#1b5e20">Додатково</legend>
+      <div class="row">
+        <label for="recipe">Фото рецепта</label>
+        <input id="recipe" name="recipe" type="file" multiple accept="image/*,.pdf">
+      </div>
+      <div class="row">
+        <label for="comment">Коментар до замовлення</label>
+        <textarea id="comment" name="comment" form="order-form" maxlength="200" autofocus dirname="comment.dir" cols="40" rows="4" placeholder="Наприклад: зателефонувати перед доставкою"></textarea>
+      </div>
+      <div class="row">
+        <label for="staffnote">Службові відмітки</label>
+        <textarea id="staffnote" name="staffnote" disabled cols="40" rows="2">Поле тільки для співробітників аптеки</textarea>
+      </div>
+      <div class="row">
+        <input id="agree" name="agree" type="checkbox" value="yes">
+        <label for="agree" class="inline">Я погоджуюсь з правилами замовлення <em>*</em></label>
+      </div>
+    </fieldset>
+
+    <div id="messages" role="alert"></div>
+
+    <div class="buttons">
+      <input type="submit" value="Відправити інформацію" formaction="#" formmethod="post" formtarget="_self" height="40">
+      <input type="reset" value="Очистити форму">
+      <button type="submit" id="btn-draft" form="order-form" formmethod="post" formnovalidate>Зберегти чернетку</button>
+      <button type="button" id="btn-pay" form="order-form" formmethod="post" disabled>Оплатити онлайн (недоступно)</button>
+    </div>
+  </form>
+
+  <div id="result" class="result" hidden></div>
+
+  <div id="print-section">
+    <h2>Підсумок для друку</h2>
+    <p>Ця частина сторінки під час друку починається з нової сторінки. Тут можна розмістити пам’ятку для покупця: терміни зберігання ліків, години роботи аптеки та контактні телефони.</p>
+  </div>
+</div>
+</body>
+</html>
